@@ -12,7 +12,6 @@ import CreateBlog from './pages/CreateBlog'
 import 'quill/dist/quill.snow.css'
 import { Toaster } from 'react-hot-toast'
 import { useAppContext } from './context/AppContext'
-import Comments from './pages/admin/Comments'
 
 function App() {
   const { adminToken, userToken } = useAppContext();
@@ -33,7 +32,6 @@ function App() {
           <Route index element={<Dashboard />} />
           <Route path='addBlog' element={<AddBlog />} />
           <Route path='listBlog' element={<ListBlog />} />
-          <Route path='comments' element={<Comments />} />
         </Route>
       </Routes>
     </div>

@@ -39,15 +39,43 @@ export default function BlogTableItem({ blog, fetchBlogs, index }) {
     }
 
     return (
-        <tr className="border-y border-gray-300 ">
-            <th className="px-2 py-4">{index}</th>
-            <td className="px-2 py-4">{title}</td>
-            <td className="px-2 py-4 max-sm:hidden">{BlogDate.toDateString()}</td>
-            <td className="px-2 py-4 max-sm:hidden">{author}</td>
-            <td className="px-2 py-4 max-sm:hidden"><p className={`${blog.isPublished ? "text-green-600" : "text-orange-700"}`}>{blog.isPublished ? 'Published' : 'unpublished'}</p></td>
-            <td className="px-2 py-4 flex text-xs gap-3">
-                <button onClick={togglePublish} className="border px-2 py-0.5 mt-1 rounded cursor-pointer">{blog.isPublished ? 'Unpublished' : 'Published'}</button>
-                <img src={assets.cross_icon} className="w-8 hover:scale-110 transition-all cursor-pointer" alt="" onClick={deleteBlog} />
+        <tr className="border-y border-gray-200">
+            <td className="px-4 py-4">{index}</td>
+
+            <td className="px-4 py-4 min-w-48 font-medium">
+                {title}
+            </td>
+
+            <td className="px-4 py-4">
+                <p className={blog.isPublished ? "text-green-600" : "text-orange-600"}>
+                    {blog.isPublished ? "Published" : "Draft"}
+                </p>
+            </td>
+
+            <td className="px-4 py-4 whitespace-nowrap">
+                {BlogDate.toDateString()}
+            </td>
+
+            <td className="px-4 py-4 whitespace-nowrap">
+                {author?.name || "QuickBlog Admin"}
+            </td>
+
+            <td className="px-4 py-4">
+                <div className="flex items-center gap-3">
+                    <button
+                        onClick={togglePublish}
+                        className="border px-3 py-1 rounded cursor-pointer whitespace-nowrap hover:bg-gray-50"
+                    >
+                        {blog.isPublished ? "Unpublish" : "Publish"}
+                    </button>
+
+                    <img
+                        src={assets.cross_icon}
+                        className="w-6 hover:scale-110 transition-all cursor-pointer"
+                        alt="Delete blog"
+                        onClick={deleteBlog}
+                    />
+                </div>
             </td>
         </tr>
     );

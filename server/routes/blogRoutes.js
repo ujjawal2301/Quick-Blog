@@ -13,7 +13,7 @@ blogRouter.get("/:blogId", getBlogById);
 blogRouter.post("/delete", userOrAdminAuth, deleteBlogById);
 blogRouter.post("/toggle-publish", userOrAdminAuth, togglePublish);
 
-blogRouter.post("/add-comment", addComment);
+blogRouter.post("/add-comment",userOrAdminAuth, addComment);
 blogRouter.post("/comments", getBlogComments);
 blogRouter.post("/generate", userOrAdminAuth, generateContent);
 

@@ -89,7 +89,7 @@ export default function CreateBlog() {
                 </p>
             </div>
 
-          
+
             <form
                 onSubmit={onSubmitHandler}
                 className="w-full max-w-3xl mx-auto"
@@ -127,6 +127,20 @@ export default function CreateBlog() {
                         })}
                     </select>
                     <br />
+
+                    <div className="flex items-center gap-3 mt-5">
+                        <input
+                            type="checkbox"
+                            id="publish"
+                            checked={isPublished}
+                            onChange={(e) => setIsPublished(e.target.checked)}
+                            className="w-4 h-4 accent-primary cursor-pointer"
+                        />
+
+                        <label htmlFor="publish" className="text-sm cursor-pointer">
+                            Publish Now
+                        </label>
+                    </div>
 
                     <button disabled={isAdding} type="submit" className="mt-8 w-40 h-10 bg-primary text-white rounded cursor-pointer text-sm">
                         {isAdding ? 'Publishing...' : 'Create Blog'}

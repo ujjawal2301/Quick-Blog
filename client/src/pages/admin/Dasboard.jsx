@@ -2,11 +2,12 @@ import { useEffect, useState } from "react";
 import { assets } from "../../assets/assets";
 import BlogTableItem from "../../component/admin/BlogTableItem";
 import { useAppContext } from "../../context/AppContext";
+import toast from "react-hot-toast";
 
 export default function Dashboard() {
     const [dashboardData, setDashboardData] = useState({
         blogs: 0,
-        comments: 0,
+        publishedBlogs: 0,
         drafts: 0,
         recentBlogs: []
     });
@@ -41,10 +42,13 @@ export default function Dashboard() {
                 <div className="flex items-center gap-4 bg-white p-4 min-w-58 rounded shadow cursor-pointer hover:scale-105 transition-all">
                     <img src={assets.dashboard_icon_2} alt="" />
                     <div>
-                        <p className="text-xl font-semibold text-gray-600">{dashboardData.comments}</p>
-                        <p className="text-gray-400 font-light">Comments</p>
+                        <p className="text-xl font-semibold text-gray-600">
+                            {dashboardData.publishedBlogs}
+                        </p>
+                        <p className="text-gray-400 font-light">Published Blogs</p>
                     </div>
                 </div>
+                
                 <div className="flex items-center gap-4 bg-white p-4 min-w-58 rounded shadow cursor-pointer hover:scale-105 transition-all">
                     <img src={assets.dashboard_icon_3} alt="" />
                     <div>
