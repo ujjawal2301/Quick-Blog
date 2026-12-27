@@ -34,55 +34,79 @@ export default function Dashboard() {
     const publishedBlogs = blogs.filter(blog => blog.isPublished).length;
     const drafts = blogs.filter(blog => !blog.isPublished).length;
 
+    const stats = [
+        { icon: assets.dashboard_icon_1, label: "Total Blogs", value: totalBlogs },
+        { icon: assets.dashboard_icon_2, label: "Published Blogs", value: publishedBlogs },
+        { icon: assets.dashboard_icon_3, label: "Drafts", value: drafts }
+    ];
+
     return (
-        <div className="flex-1 p-4 md:p-10 bg-blue-50/50 overflow-y-auto">
-            <div className="flex flex-wrap gap-4">
-                <div className="flex items-center gap-4 bg-white p-4 min-w-58 rounded shadow">
-                    <img src={assets.dashboard_icon_1} alt="" />
-                    <div>
-                        <p className="text-xl font-semibold text-gray-600">{totalBlogs}</p>
-                        <p className="text-gray-400 font-light">Total Blogs</p>
-                    </div>
-                </div>
+        <div className="min-h-full p-3 sm:p-5 md:p-8 lg:p-10 bg-blue-50/50">
 
-                <div className="flex items-center gap-4 bg-white p-4 min-w-58 rounded shadow">
-                    <img src={assets.dashboard_icon_2} alt="" />
-                    <div>
-                        <p className="text-xl font-semibold text-gray-600">{publishedBlogs}</p>
-                        <p className="text-gray-400 font-light">Published Blogs</p>
-                    </div>
-                </div>
+            {/* Statistics Cards */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3 sm:gap-4">
 
-                <div className="flex items-center gap-4 bg-white p-4 min-w-58 rounded shadow">
-                    <img src={assets.dashboard_icon_3} alt="" />
-                    <div>
-                        <p className="text-xl font-semibold text-gray-600">{drafts}</p>
-                        <p className="text-gray-400 font-light">Drafts</p>
+                {stats.map((item, index) => (
+                    <div
+                        key={index}
+                        className="flex items-center gap-3 sm:gap-4 bg-white p-3 sm:p-4 rounded-lg shadow-sm border border-gray-100"
+                    >
+                        <div className="shrink-0 bg-indigo-50 rounded-xl p-3">
+                            <img
+                                src={item.icon}
+                                alt=""
+                                className="w-9 h-9 sm:w-11 sm:h-11 object-contain"
+                            />
+                        </div>
+
+                        <div className="min-w-0">
+                            <p className="text-lg sm:text-xl font-semibold text-gray-700">
+                                {item.value}
+                            </p>
+                            <p className="text-sm sm:text-base text-gray-400">
+                                {item.label}
+                            </p>
+                        </div>
                     </div>
-                </div>
+                ))}
+
             </div>
 
-            <div>
-                <div className="flex items-center gap-3 m-4 mt-6 text-gray-600">
-                    <img src={assets.dashboard_icon_4} alt="" />
-                    <p>My Recent Blogs</p>
+            {/* Recent Blogs */}
+            <div className="mt-6 sm:mt-8">
+
+                <div className="flex items-center gap-2 sm:gap-3 mb-4 text-gray-600">
+                    <img
+                        src={assets.dashboard_icon_4}
+                        alt=""
+                        className="w-7 sm:w-8"
+                    />
+                    <p className="text-base sm:text-lg font-medium">
+                        My Recent Blogs
+                    </p>
                 </div>
 
-                <div className="relative max-w-5xl overflow-x-auto shadow rounded-lg bg-white">
-                    <table className="w-full text-sm text-gray-500">
-                        <thead className="text-xs text-gray-600 text-left uppercase">
+                {/* Table */}
+                <div className="relative w-full max-w-5xl overflow-x-auto shadow-sm rounded-lg bg-white border border-gray-100">
+
+                    <table className="w-full min-w-[620px] text-sm text-gray-500">
+
+                        <thead className="text-xs text-gray-600 text-left uppercase bg-gray-50">
                             <tr>
-                                <th className="px-4 py-4">#</th>
-                                <th className="px-4 py-4">Blog Title</th>
-                                <th className="px-4 py-4">Status</th>
-                                <th className="px-4 py-4">Date</th>
-                                <th className="px-4 py-4">Actions</th>
+                                <th className="px-4 py-3 sm:py-4 w-12">#</th>
+                                <th className="px-4 py-3 sm:py-4">Blog Title</th>
+                                <th className="px-4 py-3 sm:py-4">Status</th>
+                                <th className="px-4 py-3 sm:py-4">Date</th>
+                                <th className="px-4 py-3 sm:py-4">Actions</th>
                             </tr>
                         </thead>
+
                         <tbody>
                             {loading ? (
                                 <tr>
-                                    <td colSpan="5" className="text-center py-10">Loading your blogs...</td>
+                                    <td colSpan="5" className="text-center py-8">
+                                        Loading your blogs...
+                                    </td>
                                 </tr>
                             ) : blogs.length > 0 ? (
                                 blogs.map((blog, index) => (
@@ -95,12 +119,13 @@ export default function Dashboard() {
                                 ))
                             ) : (
                                 <tr>
-                                    <td colSpan="5" className="text-center py-10">
+                                    <td colSpan="5" className="text-center py-10 px-4">
                                         You haven't created any blogs yet.
                                     </td>
                                 </tr>
                             )}
                         </tbody>
+
                     </table>
                 </div>
             </div>

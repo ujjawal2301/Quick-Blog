@@ -16,7 +16,7 @@ export default function Layout() {
 
     return (
         <>
-           <div className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between py-2 h-[70px] px-4 sm:px-12 bg-white border-b border-gray-200 shadow-sm">
+            <div className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between py-2 h-[70px] px-4 sm:px-12 bg-white border-b border-gray-200 shadow-sm">
                 <img
                     src={assets.logo}
                     alt="logo"
@@ -32,9 +32,11 @@ export default function Layout() {
                 </button>
             </div>
 
-         <div className='flex h-screen pt-[70px]'>
+            <div className="flex h-screen pt-[70px] overflow-hidden">
                 <Sidebar />
-                <Outlet />
+                <main className="flex-1 min-w-0 min-h-0 overflow-y-auto overflow-x-hidden">
+                    <Outlet />
+                </main>
             </div>
         </>
     );

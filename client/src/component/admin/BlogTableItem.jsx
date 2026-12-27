@@ -4,79 +4,100 @@ import { useAppContext } from "../../context/AppContext";
 
 export default function BlogTableItem({ blog, fetchBlogs, index }) {
     const { title, createdAt, author } = blog;
-    console.log(blog);
     const BlogDate = new Date(createdAt);
     const { axios } = useAppContext();
 
     const deleteBlog = async () => {
-        const confirm = window.confirm('Are you sure you want to delete this blog?')
-        if (!confirm) return;
+        const confirmDelete = window.confirm("Are you sure you want to delete this blog?");
+        if (!confirmDelete) return;
+
         try {
-            const { data } = await axios.post(`/api/blog/delete`, { id: blog._id })
+            const { data } = await axios.post("/api/blog/delete", {
+                id: blog._id
+            });
+
             if (data.success) {
-                toast.success(data.message)
-                await fetchBlogs()
+                toast.success(data.message);
+                await fetchBlogs();
             } else {
-                toast.error(data.message)
+                toast.error(data.message);
             }
         } catch (error) {
-            toast.error(error.message)
+            toast.error(error.response?.data?.message || error.message);
         }
-    }
+    };
 
     const togglePublish = async () => {
         try {
-            const { data } = await axios.post(`/api/blog/toggle-publish`, { id: blog._id })
+            const { data } = await axios.post("/api/blog/toggle-publish", {
+                id: blog._id
+            });
+
             if (data.success) {
-                toast.success(data.message)
-                await fetchBlogs()
+                toast.success(data.message);
+                await fetchBlogs();
             } else {
-                toast.error(data.message)
+                toast.error(data.message);
             }
         } catch (error) {
-            toast.error(error.message)
+            toast.error(error.response?.data?.message || error.message);
         }
-    }
+    };
 
     return (
-        <tr className="border-y border-gray-200">
-            <td className="px-4 py-4">{index}</td>
+        <tr className="border-t border-gray-100 hover:bg-gray-50/70 transition-colors">
 
-            <td className="px-4 py-4 min-w-48 font-medium">
+            <td className="px-4 py-4 text-gray-500">
+                {index}
+            </td>
+
+            <td className="px-4 py-4 min-w-48 font-medium text-gray-700">
                 {title}
             </td>
 
             <td className="px-4 py-4">
-                <p className={blog.isPublished ? "text-green-600" : "text-orange-600"}>
+                <span className={`text-xs font-medium px-2.5 py-1 rounded-full ${
+                    blog.isPublished
+                        ? "bg-green-50 text-green-600"
+                        : "bg-orange-50 text-orange-600"
+                }`}>
                     {blog.isPublished ? "Published" : "Draft"}
-                </p>
+                </span>
             </td>
 
-            <td className="px-4 py-4 whitespace-nowrap">
+            <td className="px-4 py-4 whitespace-nowrap text-gray-500">
                 {BlogDate.toDateString()}
             </td>
 
-            <td className="px-4 py-4 whitespace-nowrap">
+            <td className="px-4 py-4 whitespace-nowrap text-gray-600">
                 {author?.name || "QuickBlog Admin"}
             </td>
 
             <td className="px-4 py-4">
                 <div className="flex items-center gap-3">
+
                     <button
                         onClick={togglePublish}
-                        className="border px-3 py-1 rounded cursor-pointer whitespace-nowrap hover:bg-gray-50"
+                        className="border border-gray-200 px-3 py-1.5 rounded-md text-xs font-medium whitespace-nowrap hover:border-primary hover:text-primary transition cursor-pointer"
                     >
                         {blog.isPublished ? "Unpublish" : "Publish"}
                     </button>
 
-                    <img
-                        src={assets.cross_icon}
-                        className="w-6 hover:scale-110 transition-all cursor-pointer"
-                        alt="Delete blog"
+                    <button
                         onClick={deleteBlog}
-                    />
+                        className="p-1.5 hover:bg-red-50 rounded-md transition cursor-pointer"
+                        aria-label="Delete blog"
+                    >
+                        <img
+                            src={assets.cross_icon}
+                            className="w-4 h-4"
+                            alt=""
+                        />
+                    </button>
+
                 </div>
             </td>
+
         </tr>
     );
 }
